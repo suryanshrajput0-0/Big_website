@@ -5,7 +5,7 @@
   (or any service that accepts a POST with form data), then paste its
   endpoint URL below, for example "https://formspree.io/f/abcdwxyz".
 */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/xnpvbvqw";
 
 /* Header: mobile menu and scroll border */
 const header = document.querySelector(".site-header");
@@ -190,7 +190,7 @@ if (form) {
 
     if (!FORM_ENDPOINT) {
       status.dataset.state = "error";
-      status.textContent = "This form isn't connected to an inbox yet. Add your form endpoint in assets/js/main.js.";
+      status.textContent = "This form isn't connected to an inbox yet. Add your form endpoint in main.js.";
       return;
     }
 
