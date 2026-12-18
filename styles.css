@@ -360,14 +360,21 @@ main::before {
     radial-gradient(60% 900px at 30% 96%, rgba(61, 99, 255, 0.14), transparent 70%),
     linear-gradient(180deg, var(--void), var(--night) 40%, var(--night) 70%, var(--void));
 }
+/* Fade the light and grid out over the last stretch so the page eases into the footer */
+main::before {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 420px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 420px), transparent);
+}
 main::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
     linear-gradient(rgba(160, 180, 255, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(160, 180, 255, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(180deg, #000 calc(100% - 420px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent), linear-gradient(180deg, #000 calc(100% - 420px), transparent);
+  mask-composite: intersect;
 }
 
 .section { padding-block: var(--section); position: relative; }
